@@ -87,7 +87,7 @@ assert.deepEqual(iconLinks, [
 ], 'Only the assigned v1 launcher favicon family may be declared');
 const expectedAssets = ['TeamHJD-GameTestLauncher-Windows-x64-Setup.exe','TeamHJD-GameTestLauncher-macOS-arm64.dmg','TeamHJD-GameTestLauncher-macOS-x64.dmg'];
 const downloadLinks = [...html.matchAll(/data-download="[^"]+" href="([^"]+)"/g)].map(match => match[1]);
-assert.deepEqual(new Set(downloadLinks), new Set(expectedAssets.map(name => `https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/latest/download/${name}`)));
+assert.deepEqual(new Set(downloadLinks), new Set(expectedAssets.map(name => `https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/latest/download/${name}`)));
 assert.equal(downloadLinks.length, 3, 'Exactly three installer downloads');
 assert(!html.includes('LauncherPayload-') && !html.includes('playtest.teamhjd.com'), 'No updater payload or retired private game portal links');
 assert(!/releases\/download\/v[0-9]/.test(html), 'Download links must not pin an old release');

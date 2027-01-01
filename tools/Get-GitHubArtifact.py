@@ -16,7 +16,7 @@ import urllib.request
 import uuid
 import zipfile
 
-REPO='Team-HJD-21/team-hjd-game-test-launcher'
+REPO='Team-HJD/team-hjd-game-test-launcher'
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 def github(route):
@@ -28,6 +28,7 @@ def main():
     assert metadata['name']=='macOS-'+a.arch and not metadata['expired']
     assert metadata['workflow_run']['id']==a.run_id and metadata['workflow_run']['head_sha']==a.source_sha
     assert run['head_sha']==a.source_sha and run['conclusion']=='success' and run['repository']['full_name']==REPO
+    assert run['repository']['id']==1437240721 and run['repository']['owner']['id']==183283930
     assert re.fullmatch('sha256:[0-9a-f]{64}',metadata['digest'])
     size=metadata['size_in_bytes'];assert 0<size<1024**3
     target=a.target.absolute();assert not target.exists()

@@ -23,7 +23,9 @@ globalThis.TeamHJDFeed = (() => {
       const suffix=platform==='windows-x64'?'Windows-x64':'macOS-'+platform.slice(6);
       for(const [kind,name] of [['payload',`TeamHJD-LauncherPayload-${suffix}.zip`],['installer',`TeamHJD-GameTestLauncher-${suffix}${platform==='windows-x64'?'-Setup.exe':'.dmg'}`]]) {
         const a=p.platforms?.[platform]?.[kind];
-        if(!a || a.name!==name || a.url!==`https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v${p.version}/${name}` || !Number.isSafeInteger(a.bytes) || a.bytes<1 || a.bytes>=2**31 || !/^[a-f0-9]{64}$/.test(a.sha256))throw Error('Invalid release artifact');
+        // Existing signed releases retain their original URL bytes after rename.
+        const urls=['Team-HJD','Team-HJD-21'].map(owner=>`https://github.com/${owner}/team-hjd-game-test-launcher/releases/download/v${p.version}/${name}`);
+        if(!a || a.name!==name || !urls.includes(a.url) || !Number.isSafeInteger(a.bytes) || a.bytes<1 || a.bytes>=2**31 || !/^[a-f0-9]{64}$/.test(a.sha256))throw Error('Invalid release artifact');
       }
     }
     return p;

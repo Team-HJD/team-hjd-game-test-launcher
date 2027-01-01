@@ -547,5 +547,5 @@ void Controller::showLicenses(){
     path=QDir::cleanPath(QCoreApplication::applicationDirPath()+"/../../../../THIRD_PARTY_NOTICES.md");
 #endif
     if(QFileInfo::exists(path))QDesktopServices::openUrl(QUrl::fromLocalFile(path));
-    else QDesktopServices::openUrl(QUrl("https://github.com/Team-HJD-21/team-hjd-game-test-launcher/blob/main/THIRD_PARTY_NOTICES.md"));
+    else QDesktopServices::openUrl(QUrl("https://github.com/Team-HJD/team-hjd-game-test-launcher/blob/main/THIRD_PARTY_NOTICES.md"));
 }

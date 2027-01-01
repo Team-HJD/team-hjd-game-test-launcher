@@ -41,7 +41,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='hjd-install-diagnostic-') as temp:
         root = Path(temp)
         disk = root / 'release.dmg'
-        url = 'https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v' + args.version + '/TeamHJD-GameTestLauncher-macOS-' + args.arch + '.dmg'
+        url = 'https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/download/v' + args.version + '/TeamHJD-GameTestLauncher-macOS-' + args.arch + '.dmg'
         with urllib.request.urlopen(url, timeout=120) as response, disk.open('wb') as target:
             shutil.copyfileobj(response, target)
         assert disk.stat().st_size == int(names[args.arch][0])

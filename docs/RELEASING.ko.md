@@ -2,6 +2,8 @@
 
 2026-11-05 · 설치형 배포 계약0.2.0부터. 이전 릴리즈 검증 문서는 각 버전의 역사적 증거이며 현재 서버·인증·클라이언트 상태를 대신하지 않습니다.
 
+**2027-01-01 조직명 변경:** 현재 저장소는 `Team-HJD/team-hjd-game-test-launcher`입니다. API·배포·원격은 새 주소를 사용하지만 설치된0.2.4 이하의 URL 검사를 위해 **서명 피드의 자산 URL은 당분간 `Team-HJD-21`을 유지**합니다. 공개 피드를 문자열 치환하거나 기존 Release를 재서명/덮어쓰지 않습니다. 전환 조건·검증은 [조직명 변경 대응](GITHUB_ORG_RENAME.ko.md)을 따릅니다.
+
 0.2.3 기기 로그인 전환은 [기기 인증 절차](DEVICE_LOGIN_PLAN.ko.md)를 함께 따릅니다. 기존 전역0.2.2/동의1 정책을 유지한 채 새 기기 경로만0.2.3/동의3으로 먼저 검증하고, 공개 파일·피드·구형 클라이언트 전환까지 확인한 후 전체 최소 버전/동의를 올립니다. 기존 정책의 동의1 요청이 새 동의3 기록을 낮추면 안 됩니다. 초기 등록은 기존 Access 보호를 유지하고 `/client-device/*`에만 origin 서명 인증을 위임합니다. 실제 관리자 정책 저장·새 동의/사람 OTP·운영 경로 확인이 없으면 이 전환을 완료로 기록하지 않습니다.
 
 Windows0.2.3은CFG·ASLR·고엔트로피·DEP·스택 보호와app/system 전용 import DLL 검색 플래그를 사용합니다. 실제 PE 회귀를 통과해야 합니다. 개발/검사 실행 파일도 공식 Qt DLL을 옆에 배치하며 PATH 검색을 열어 검사만 통과시키지 않습니다. 이는 모든 동적 로딩·OS 침해를 막는다는 뜻이 아닙니다.
@@ -123,7 +125,7 @@ $files = @($names|ForEach-Object {Join-Path $releaseDist $_})
 gh release create "v$version" @files --draft --target $releaseCommit --title "v$version — Setup + macOS DMG" --notes-file '<검토한UTF8릴리즈노트파일>'
 # Draft API에서정확11이름/stateuploaded/크기/digest:sha256:<로컬>대조후:
 gh release edit "v$version" --draft=false --latest
-gh api repos/Team-HJD-21/team-hjd-game-test-launcher/releases/latest
+gh api repos/Team-HJD/team-hjd-game-test-launcher/releases/latest
 ```
 
 fullSHA/최종source일치/모든필수회귀/양쪽Mac최종증거를대조한뒤공개합니다. 공개태그/자산은불변입니다. 후보·prototype·합성bad-health installer·원본CI로그를올리지않습니다.
