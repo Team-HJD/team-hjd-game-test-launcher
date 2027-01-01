@@ -88,7 +88,7 @@ public:
             QJsonObject platforms;
             for(const auto &platform:QStringList{"windows-x64","macos-arm64","macos-x64"}){
                 const auto suffix=platform=="windows-x64"?QString("Windows-x64"):QString("macOS-")+platform.mid(6);
-                auto artifact=[&](const QString &name){return QJsonObject{{"name",name},{"url","https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v"+version+"/"+name},{"bytes",10},{"sha256",QString(64,'a')}};};
+                auto artifact=[&](const QString &name){return QJsonObject{{"name",name},{"url","https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/download/v"+version+"/"+name},{"bytes",10},{"sha256",QString(64,'a')}};};
                 platforms[platform]=QJsonObject{{"payload",artifact("TeamHJD-LauncherPayload-"+suffix+".zip")},{"installer",artifact("TeamHJD-GameTestLauncher-"+suffix+(platform=="windows-x64"?"-Setup.exe":".dmg"))}};
             }
             const auto now=QDateTime::currentDateTimeUtc();

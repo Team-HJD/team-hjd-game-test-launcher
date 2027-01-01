@@ -22,9 +22,9 @@
 세 버튼은 다음 공식 링크를 사용한다. 버전 번호를 HTML에 고정하지 않는다.
 
 ```text
-https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-Windows-x64-Setup.exe
-https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-macOS-arm64.dmg
-https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-macOS-x64.dmg
+https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-Windows-x64-Setup.exe
+https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-macOS-arm64.dmg
+https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/latest/download/TeamHJD-GameTestLauncher-macOS-x64.dmg
 ```
 
 이 `latest/download/<고정 파일명>` 계약은 [GitHub 공식 안내](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)를 따른다. 새 stable Release는 이 세 설치 파일과 기존 호환 portable ZIP을 **모두** 포함해야 한다. 자동 업데이트용 `LauncherPayload-*`는 웹 다운로드 버튼으로 제공하지 않는다. 파일명을 변경하거나 일부 플랫폼을 생략하면 최신 링크가 깨질 수 있으므로 [릴리즈 체크리스트](RELEASING.ko.md)를 따른다.
@@ -51,8 +51,8 @@ https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/latest/downl
 - `tools/check-download-site.mjs`: 공개 파일 allowlist, 세 최신 portable 링크, 비공개/업데이터 링크 유입, 토큰 없는 metadata rendering 검증.
 - `.github/workflows/download-site.yml`: `website/` 관련 main push 또는 수동 실행으로 검사한 **website 폴더만** GitHub Pages 배포. 기존 native Mac 릴리즈 workflow와 별개다.
 - Pages custom domain은 **런처 저장소**에 `testlauncher.teamhjd.com`. 대표 사이트 저장소 `team-hjd-site`의 `cname=teamhjd.com`을 덮어쓰지 않는다.
-- Cloudflare DNS의 새 `testlauncher` CNAME → `team-hjd-21.github.io`, DNS only. 인증서 승인 뒤 이 Pages 사이트의 HTTPS 강제를 켜고 실제 HTTPS/HTTP→HTTPS 응답을 검증한다. 메일/MX/TXT/다른 호스트는 변경하지 않는다.
-- 대표 사이트 footer는 별도 `Team-HJD-21/team-hjd-site` 저장소다. 최신 remote main과 `teamhjd.com` 채팅의 배포 기준을 확인한다. 메인 footer 변경은 해당 저장소에서 `scripts/render-team.mjs`로 팀 프로필을 재생성한 뒤 기존 check/test/build를 실행한다. 이전 clone의 메뉴를 최신 main에 덮어쓰거나, 최신 main에서 제거한 항목을 다시 넣지 않는다.
+- Cloudflare DNS의 새 `testlauncher` CNAME → `team-hjd.github.io`, DNS only. 인증서 승인 뒤 이 Pages 사이트의 HTTPS 강제를 켜고 실제 HTTPS/HTTP→HTTPS 응답을 검증한다. 메일/MX/TXT/다른 호스트는 변경하지 않는다.
+- 대표 사이트 footer는 별도 `Team-HJD/team-hjd-site` 저장소다. 최신 remote main과 `teamhjd.com` 채팅의 배포 기준을 확인한다. 메인 footer 변경은 해당 저장소에서 `scripts/render-team.mjs`로 팀 프로필을 재생성한 뒤 기존 check/test/build를 실행한다. 이전 clone의 메뉴를 최신 main에 덮어쓰거나, 최신 main에서 제거한 항목을 다시 넣지 않는다.
 
 ```powershell
 node --check website/app.js

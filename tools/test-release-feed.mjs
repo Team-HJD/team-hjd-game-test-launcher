@@ -19,11 +19,27 @@ const valid={schema:1,sequence:2,version:'0.2.0',minimumVersion:'0.2.0',publishe
 async function envelope(payload){const data=Buffer.from(JSON.stringify(payload));return {keyId:'launcher-p256-2026-11',payload:data.toString('base64'),signature:Buffer.from(await webcrypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,data)).toString('base64')};}
 const wire=await envelope(valid);
 assert.equal((await context.TeamHJDFeed.verify(wire,1,now)).version,'0.2.0');assertions++;
+const renamed=structuredClone(valid);
+for(const p of Object.values(renamed.platforms))for(const a of Object.values(p))a.url=a.url.replace('/Team-HJD-21/','/Team-HJD/');
+assert.equal((await context.TeamHJDFeed.verify(await envelope(renamed),1,now)).version,'0.2.0');assertions++;
+const mixed=structuredClone(renamed);mixed.platforms['windows-x64']=structuredClone(valid.platforms['windows-x64']);
+assert.equal((await context.TeamHJDFeed.verify(await envelope(mixed),1,now)).version,'0.2.0');assertions++;
 await assert.rejects(()=>context.TeamHJDFeed.verify(wire,3,now));assertions++;
 await assert.rejects(()=>context.TeamHJDFeed.verify({...wire,keyId:'wrong'},1,now));assertions++;
 await assert.rejects(()=>context.TeamHJDFeed.verify({...wire,payload:Buffer.from('{}').toString('base64')},1,now));assertions++;
 for(const change of [p=>p.version='0.2.0-beta',p=>p.minimumVersion='1.0.0',p=>p.sequence=2.5,p=>p.expiresAt=new Date(now).toISOString(),p=>p.publishedAt=new Date(now+301000).toISOString(),p=>delete p.platforms['macos-x64'],p=>p.platforms['windows-x64'].installer.url='https://example.com/setup.exe',p=>p.platforms['macos-arm64'].payload.sha256='bad']) {
  const p=structuredClone(valid);change(p);const signed=await envelope(p);await assert.rejects(()=>context.TeamHJDFeed.verify(signed,1,now));assertions++;
+}
+const path='/Team-HJD/team-hjd-game-test-launcher/releases/download/v0.2.0/TeamHJD-GameTestLauncher-Windows-x64-Setup.exe';
+for(const url of [
+ `http://github.com${path}`,`https://github.com.evil.example${path}`,`https://user@github.com${path}`,
+ `https://github.com:444${path}`,`https://github.com${path}?download=1`,`https://github.com${path}#x`,
+ `https://github.com${path.replace('/Team-HJD/','/Team-HJD-other/')}`,
+ `https://github.com${path.replace('/team-hjd-game-test-launcher/','/another-repo/')}`,
+ `https://github.com${path.replace('/v0.2.0/','/v0.2.1/')}`,`https://github.com${path}/extra`,
+]) {
+ const p=structuredClone(renamed);p.platforms['windows-x64'].installer.url=url;
+ await assert.rejects(()=>envelope(p).then(signed=>context.TeamHJDFeed.verify(signed,1,now)));assertions++;
 }
 console.log(`PASS ${assertions} signed website feed assertions; ephemeral key, no publisher private key.`);
 const published=new URL('../website/updates/stable.json',import.meta.url);

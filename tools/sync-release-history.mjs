@@ -2,8 +2,8 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {repository,assertRepositoryIdentity} from './github-launcher-repository.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const repository='Team-HJD-21/team-hjd-game-test-launcher';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function inline(value) {
   return escape(value).replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g,(_,label,url)=>`<a href="${url}" rel="noopener noreferrer">${label}</a>`)
@@ -20,6 +20,9 @@ const fixtureIndex=process.argv.indexOf('--source');
 let releases=[];
 if(fixtureIndex>=0)releases=JSON.parse(readFileSync(process.argv[fixtureIndex+1],'utf8').replace(/^\uFEFF/,''));
 else {
+  const identity=await fetch(`https://api.github.com/repos/${repository}`,{headers:{Accept:'application/vnd.github+json','User-Agent':'TeamHJD-public-release-history'},signal:AbortSignal.timeout(20000)});
+  if(!identity.ok)throw new Error('Cannot verify release history repository');
+  assertRepositoryIdentity(await identity.json());
   for(let page=1;page<=10;page++) {
     const response=await fetch(`https://api.github.com/repos/${repository}/releases?per_page=100&page=${page}`,{
       headers:{Accept:'application/vnd.github+json','User-Agent':'TeamHJD-public-release-history'},signal:AbortSignal.timeout(20000)});

@@ -37,14 +37,14 @@ try{
     }
     # Read the same production endpoint, without modifying its response or
     # redirecting the app to a mock. No token or private game data is involved.
-    $api='https://api.github.com/repos/Team-HJD-21/team-hjd-game-test-launcher/releases/latest'
+    $api='https://api.github.com/repos/Team-HJD/team-hjd-game-test-launcher/releases/latest'
     $release=Invoke-RestMethod -Uri $api -Headers @{Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28';'User-Agent'='TeamHJD-Launcher-Auto-Verification'} -TimeoutSec 30
     if($release.tag_name -cne "v$ExpectedRelease" -or $release.draft -or $release.prerelease){throw 'The production release differs from the expected pre-release verification target.'}
     $asset=@($release.assets|Where-Object name -CEQ 'TeamHJD-LauncherPayload-Windows-x64.zip')
     if($asset.Count -ne 1 -or $asset[0].digest -cnotmatch '^sha256:[0-9a-f]{64}$'){throw 'The production update payload/digest is missing.'}
     $expectedHash=$asset[0].digest.Substring(7)
     $expectedBytes=[long]$asset[0].size
-    $expectedUrl="https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v$ExpectedRelease/TeamHJD-LauncherPayload-Windows-x64.zip"
+    $expectedUrl="https://github.com/Team-HJD/team-hjd-game-test-launcher/releases/download/v$ExpectedRelease/TeamHJD-LauncherPayload-Windows-x64.zip"
     if($asset[0].browser_download_url -cne $expectedUrl){throw 'The production payload has an unexpected repository/tag URL.'}
 
     # The sole synthetic input is the comparison version. Reported application

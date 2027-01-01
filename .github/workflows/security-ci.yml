@@ -28,6 +28,7 @@ jobs:
           node --check website/app.js
           node --check website/release-feed.js
           node tools/test-release-feed.mjs
+          node tools/test-repository-rename.mjs
           node tools/check-download-site.mjs
       - name: Check the supported SDK is enforced by builds and packaging
         run: |

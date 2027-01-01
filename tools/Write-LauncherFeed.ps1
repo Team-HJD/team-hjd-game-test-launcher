@@ -28,6 +28,9 @@ try{
             $name=$names[$kind];$path=Join-Path $release $name;Assert-HostingPath $path
             $item=Get-Item -LiteralPath $path
             if(-not($item -is [IO.FileInfo]) -or $item.Length -le 0 -or $item.Length -ge 2GB){throw 'A required final artifact is missing or exceeds the supported size.'}
+            # Compatibility contract: installed <=0.2.4 clients only accept this
+            # legacy path. Keep signing it until a bridge release is deployed.
+            # GitHub redirects transport to Team-HJD; never rewrite signed bytes.
             $files[$kind]=@{name=$name;url=('https://github.com/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v'+$Version+'/'+$name);bytes=$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}
         }
         $platforms[$platform]=$files

@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 param([ValidateSet('Plan','Tags','All')][string]$Scope='Plan')
 $ErrorActionPreference='Stop'
-$repository='Team-HJD-21/team-hjd-game-test-launcher'
+$repository='Team-HJD/team-hjd-game-test-launcher'
 $output=Join-Path (Split-Path $PSScriptRoot) '.local/repository-security'
 $tagCondition=@{ref_name=@{include=@('refs/tags/v*');exclude=@()}}
 $policies=@(

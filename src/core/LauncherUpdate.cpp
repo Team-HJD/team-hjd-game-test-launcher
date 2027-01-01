@@ -31,9 +31,12 @@ bool releaseVersion(const QString &version){
     return pattern.match(version).hasMatch();
 }
 bool assetUrl(const QUrl &url,const QString &version,const QString &name){
+    // Legacy signed feeds stay immutable; accept only the two reviewed names
+    // of this repository, never an arbitrary GitHub owner or release path.
+    const auto suffix=QStringLiteral("/team-hjd-game-test-launcher/releases/download/v%1/%2").arg(version,name);
     return url.isValid()&&url.scheme()=="https"&&url.host()=="github.com"&&url.userInfo().isEmpty()&&
         url.query().isEmpty()&&url.fragment().isEmpty()&&(url.port(-1)==-1||url.port()==443)&&
-        url.path()==QStringLiteral("/Team-HJD-21/team-hjd-game-test-launcher/releases/download/v%1/%2").arg(version,name);
+        (url.path()==QStringLiteral("/Team-HJD")+suffix||url.path()==QStringLiteral("/Team-HJD-21")+suffix);
 }
 Release verifyRelease(const QByteArray &bytes,const QString &key,qint64 minimum,const QDateTime &now){
     if(bytes.size()>256*1024||!now.isValid())fail(QStringLiteral("런처 배포 정보의 크기 또는 시스템 시각을 확인하세요."));
