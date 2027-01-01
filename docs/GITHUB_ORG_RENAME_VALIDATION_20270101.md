@@ -34,4 +34,8 @@ Windows/PowerShell7.7.0, MSVC19.38.33145, CMake3.31.6, Qt6.11.3, Node20.13.1, Py
 
 ## 반영 및 한계
 
-소스·사이트 반영 결과는 검증 완료 후 이 절에 기록한다. 새 Setup/DMG나 새 서명 피드는 이번 변경에서 발행하지 않는다. Native 양쪽URL 수락 코드는 다음 정식 바이너리 릴리즈에 포함해야 하며ARM/Intel 전체 native·delivery를 다시 수행한다. 이번 Windows 검사로 Mac 실행·사람OTP·기존 사용자GUI 자동업데이트·게임플레이를 통과했다고 주장하지 않는다. 기존 설치본 경로의 실제 서명피드·완전한payload 전달 검사와 실제GUI 업데이트는 별개다.
+- [PR8](https://github.com/Team-HJD/team-hjd-game-test-launcher/pull/8) 병합 완료. 소스 `8830c673a1cab1b135fa82ef7f8a15711f106987`, main merge `7f11f40e58f887f1219a480328ead02a61a3d92a`,2027-01-01 22:18:42KST.
+- [PR 보안CI53143897401](https://github.com/Team-HJD/team-hjd-game-test-launcher/actions/runs/53143897401)와 [main 보안CI53144034726](https://github.com/Team-HJD/team-hjd-game-test-launcher/actions/runs/53144034726) 성공.
+- [자동 Pages53144034738](https://github.com/Team-HJD/team-hjd-game-test-launcher/actions/runs/53144034738) 성공. 실제HTTPS의 index/privacy/releases/release-feed.js가 검토한 소스와 정규화 후 일치했다. 고정키 검증 피드bytes/SHA 그대로, 구버전latest API 리디렉션도 동일Release437436474로 성공. 새 조직명의latest WindowsSetup/ARM·IntelDMG 세 링크가 모두200/정확크기로 도달했다. `testlauncher.teamhjd.com`과HTTPS강제 설정은 유지했다. DNS는 담당 채팅의 범위로 이 작업에서 변경하지 않았다.
+
+새 Setup/DMG나 새 서명 피드는 이번 변경에서 발행하지 않았다. Native 양쪽URL 수락 코드는 다음 정식 바이너리 릴리즈에 포함해야 하며ARM/Intel 전체 native·delivery를 다시 수행한다. 이번 Windows 검사로 Mac 실행·사람OTP·기존 사용자GUI 자동업데이트·게임플레이를 통과했다고 주장하지 않는다. 기존 설치본 경로의 실제 서명피드·완전한payload 전달 검사와 실제GUI 업데이트는 별개다. 현재사용자에게 재설치나 재인증을 요구하는 변경은 없다.
